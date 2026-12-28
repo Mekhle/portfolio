@@ -6,6 +6,27 @@
 //   GMAIL_APP_PASSWORD  16-character App Password from Google Account
 
 const nodemailer = require('nodemailer');
+const dns = require('dns').promises;
+
+const DISPOSABLE_DOMAINS = new Set([
+  'mailinator.com', 'yopmail.com', '10minutemail.com', 'tempmail.com',
+  'guerrillamail.com', 'guerrillamailblock.com', 'sharklasers.com',
+  'trashmail.com', 'throwawaymail.com', 'fakeinbox.com', 'getnada.com',
+  'temp-mail.org', 'dispostable.com', 'maildrop.cc'
+]);
+
+async function hasValidMx(domain) {
+  try {
+    const records = await dns.resolveMx(domain);
+    return Array.isArray(records) && records.length > 0;
+  } catch (err) {
+    // Only reject explicit DNS non-existent domain errors; allow transient timeouts
+    if (err && (err.code === 'ENOTFOUND' || err.code === 'ENODATA' || err.code === 'NXDOMAIN')) {
+      return false;
+    }
+    return true;
+  }
+}
 
 function escapeHtml(str) {
   return String(str || '')
@@ -27,14 +48,43 @@ module.exports = async (req, res) => {
     if (typeof body === 'string') {
       try { body = JSON.parse(body); } catch (e) { body = {}; }
     }
-    const { name, email, message } = body || {};
+    const { name, email, message, website, elapsedMs } = body || {};
+
+    // Honeypot & instant-bot submission check (silently succeed so bots stop retrying)
+    if (String(website || '').trim() !== '' || (typeof elapsedMs === 'number' && elapsedMs < 2000)) {
+      res.status(200).json({ ok: true });
+      return;
+    }
 
     const cleanName = String(name || '').trim();
-    const cleanEmail = String(email || '').trim();
+    const cleanEmail = String(email || '').trim().toLowerCase();
     const cleanMessage = String(message || '').trim();
 
-    if (!cleanName || !cleanEmail || !cleanMessage) {
-      res.status(400).json({ ok: false, error: 'Missing name, email, or message' });
+    if (cleanName.length < 2) {
+      res.status(400).json({ ok: false, error: 'Please enter your name (at least 2 characters).' });
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(cleanEmail)) {
+      res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+      return;
+    }
+
+    const emailDomain = cleanEmail.split('@')[1] || '';
+    if (DISPOSABLE_DOMAINS.has(emailDomain)) {
+      res.status(400).json({ ok: false, error: 'Temporary or disposable email addresses are not allowed.' });
+      return;
+    }
+
+    const wordCount = cleanMessage.split(/\s+/).filter(Boolean).length;
+    if (wordCount < 5) {
+      res.status(400).json({ ok: false, error: 'Please write at least 5 words about your project or role.' });
+      return;
+    }
+
+    const mxValid = await hasValidMx(emailDomain);
+    if (!mxValid) {
+      res.status(400).json({ ok: false, error: 'This email domain does not appear to accept emails. Please check for typos.' });
       return;
     }
 

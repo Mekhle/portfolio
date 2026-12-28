@@ -694,9 +694,10 @@
                   <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
                 </div>
                 <div class="tk-field">
-                  <label for="c-msg">Message</label>
+                  <div class="tk-label-row"><label for="c-msg">Message</label><span class="tk-word-hint" id="c-word-hint">0 / 5 words min</span></div>
                   <textarea id="c-msg" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
                 </div>
+                <div class="hp-field" aria-hidden="true"><label for="c-website">Website</label><input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                 <button class="ticket-submit" type="submit" id="c-submit">Send Message →</button>
                 <div class="f-status" id="c-status" aria-live="polite"></div>
               </div>

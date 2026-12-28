@@ -5697,3 +5697,75 @@ html {
 .mob-sheet-cta {
   margin-top: 0 !important;
 }
+
+/* ================= CONTACT FORM VALIDATION & STATUS BANNER ================= */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.tk-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tk-label-row label {
+  margin-bottom: 0;
+}
+
+.tk-word-hint {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(244, 239, 230, 0.52);
+  transition: color 0.2s ease;
+}
+
+.tk-word-hint.is-valid {
+  color: #5ED39A;
+}
+
+.f-status {
+  margin-top: 12px;
+  min-height: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.45;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.f-status:empty {
+  display: none;
+}
+
+.f-status[data-state="sending"] {
+  display: block;
+  padding: 10px 14px;
+  color: var(--gold);
+  background: rgba(243, 191, 76, 0.08);
+  border: 1px solid rgba(243, 191, 76, 0.30);
+}
+
+.f-status[data-state="success"] {
+  display: block;
+  padding: 11px 14px;
+  color: #7AE6B0;
+  background: rgba(46, 204, 113, 0.10);
+  border: 1px solid rgba(94, 211, 154, 0.42);
+}
+
+.f-status[data-state="error"] {
+  display: block;
+  padding: 11px 14px;
+  color: #FF9C9C;
+  background: rgba(235, 87, 87, 0.10);
+  border: 1px solid rgba(235, 87, 87, 0.42);
+}

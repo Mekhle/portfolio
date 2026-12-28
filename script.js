@@ -502,25 +502,89 @@
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('c-status');
   const submitBtn = document.getElementById('c-submit');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const name = document.getElementById('c-name').value.trim();
-    const email = document.getElementById('c-email').value.trim();
-    const message = document.getElementById('c-msg').value.trim();
-    if (!name || !email || !message) { statusEl.textContent = 'Please complete your name, email, and project brief.'; return; }
-    submitBtn.disabled = true; statusEl.textContent = 'Sending...';
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message: message })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) { statusEl.textContent = 'Brief sent! I will reply directly.'; form.reset(); }
-      else statusEl.textContent = 'Could not send right now — please email vmekhle@gmail.com directly.';
-    } catch (err) {
-      statusEl.textContent = 'Live email runs on Vercel. Direct email: vmekhle@gmail.com';
-    } finally { submitBtn.disabled = false; }
-  });
+  const msgInput = document.getElementById('c-msg');
+  const wordHint = document.getElementById('c-word-hint');
+  const formLoadedAt = Date.now();
+  const DISPOSABLE_DOMAINS = new Set([
+    'mailinator.com', 'yopmail.com', '10minutemail.com', 'tempmail.com',
+    'guerrillamail.com', 'guerrillamailblock.com', 'sharklasers.com',
+    'trashmail.com', 'throwawaymail.com', 'fakeinbox.com', 'getnada.com',
+    'temp-mail.org', 'dispostable.com', 'maildrop.cc'
+  ]);
+
+  function countWords(text) {
+    return (text || '').trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  function setFormStatus(state, message) {
+    if (!statusEl) return;
+    statusEl.dataset.state = state;
+    statusEl.textContent = message;
+  }
+
+  function updateWordHint() {
+    if (!msgInput || !wordHint) return;
+    const n = countWords(msgInput.value);
+    wordHint.textContent = n >= 5 ? `${n} words ✓` : `${n} / 5 words min`;
+    wordHint.classList.toggle('is-valid', n >= 5);
+  }
+
+  if (msgInput) {
+    msgInput.addEventListener('input', updateWordHint);
+    updateWordHint();
+  }
+
+  if (form) {
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim().toLowerCase();
+      const message = msgInput ? msgInput.value.trim() : '';
+      const website = (document.getElementById('c-website')?.value || '').trim();
+      const words = countWords(message);
+
+      if (name.length < 2) {
+        setFormStatus('error', 'Please enter your name (at least 2 characters).');
+        return;
+      }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email);
+      const domain = email.split('@')[1] || '';
+      if (!emailOk) {
+        setFormStatus('error', 'Please enter a valid email address.');
+        return;
+      }
+      if (DISPOSABLE_DOMAINS.has(domain)) {
+        setFormStatus('error', 'Temporary or disposable email addresses are not allowed. Please use a real email.');
+        return;
+      }
+      if (words < 5) {
+        setFormStatus('error', `Please write at least 5 words about your project or role (currently ${words}).`);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setFormStatus('sending', 'Sending your message...');
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message, website, elapsedMs: Date.now() - formLoadedAt })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          setFormStatus('success', 'Message sent successfully! I will reply to you shortly.');
+          form.reset();
+          updateWordHint();
+        } else {
+          setFormStatus('error', data.error || 'Could not send right now — please email vmekhle@gmail.com directly.');
+        }
+      } catch (err) {
+        setFormStatus('error', 'Live email runs on Vercel. Direct email: vmekhle@gmail.com');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
 
   // ================= 1) SUBTLE HERO AMBIENT STARDUST =================
   (function init3D() {
