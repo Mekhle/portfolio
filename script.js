@@ -1025,6 +1025,16 @@
     let paused = false;
     let timer = null;
 
+    const prevBtn = document.getElementById('client-prev');
+    const nextBtn = document.getElementById('client-next');
+    const goToClient = (idx) => {
+      activeIdx = (idx + cards.length) % cards.length;
+      track.scrollTo({ left: cards[activeIdx].offsetLeft - 20, behavior: 'smooth' });
+      updateDots();
+    };
+    if (prevBtn) prevBtn.addEventListener('click', () => goToClient(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToClient(activeIdx + 1));
+
     const updateDots = () => {
       dots.forEach((d, i) => d.classList.toggle('active', i === activeIdx));
     };

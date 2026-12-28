@@ -5298,3 +5298,90 @@ html, body, .site-shell {
     line-height: 1.3;
   }
 }
+
+
+/* ================= CLEAN BORDERLESS TECH STACK (NO OUTER BOXES) ================= */
+.ts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 36px;
+  align-items: start;
+}
+.ts-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(243, 191, 76, 0.24);
+  border-radius: 0;
+  padding: 18px 0 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.22s ease;
+}
+.ts-card:hover {
+  border-top-color: var(--gold);
+  transform: none;
+}
+.ts-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.ts-pills span {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(44, 40, 54, 0.62);
+  border: 1px solid rgba(158, 135, 184, 0.28);
+  color: rgba(244, 239, 230, 0.92);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ts-pills span:hover {
+  border-color: rgba(243, 191, 76, 0.55);
+  background: rgba(243, 191, 76, 0.10);
+}
+@media (max-width: 1024px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 28px;
+  }
+}
+@media (max-width: 640px) {
+  .ts-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .ts-card {
+    padding: 16px 0 4px;
+    gap: 12px;
+  }
+}
+
+
+/* ================= MOBILE CLIENT SLIDER < > CONTROLS ================= */
+.client-mob-controls {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  #websites .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .client-mob-controls {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .client-mob-controls .deck-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+    line-height: 1;
+  }
+}
