@@ -5677,3 +5677,23 @@ html {
     bottom: 22px !important;
   }
 }
+
+/* ================= MOBILE DRAWER SOCIAL ICONS ================= */
+.mob-sheet-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px 0 14px;
+  margin-top: auto;
+  border-top: 1px solid rgba(244, 239, 230, 0.10);
+}
+
+.mob-sheet-socials .nav-social-btn {
+  width: 42px;
+  height: 42px;
+}
+
+.mob-sheet-cta {
+  margin-top: 0 !important;
+}
