@@ -8,6 +8,11 @@
 const nodemailer = require('nodemailer');
 const dns = require('dns').promises;
 
+const FAKE_LOCAL_PARTS = new Set([
+  'test', 'testing', 'fake', 'demo', 'example', 'asdf', 'qwerty',
+  'abc', 'xyz', 'admin', 'noreply', 'no-reply', 'null', 'none', 'spam'
+]);
+
 const DISPOSABLE_DOMAINS = new Set([
   'mailinator.com', 'yopmail.com', '10minutemail.com', 'tempmail.com',
   'guerrillamail.com', 'guerrillamailblock.com', 'sharklasers.com',
@@ -70,7 +75,11 @@ module.exports = async (req, res) => {
       return;
     }
 
-    const emailDomain = cleanEmail.split('@')[1] || '';
+    const [emailLocal = '', emailDomain = ''] = cleanEmail.split('@');
+    if (FAKE_LOCAL_PARTS.has(emailLocal)) {
+      res.status(400).json({ ok: false, error: 'Please enter your real email address (placeholder addresses like test@ are not allowed).' });
+      return;
+    }
     if (DISPOSABLE_DOMAINS.has(emailDomain)) {
       res.status(400).json({ ok: false, error: 'Temporary or disposable email addresses are not allowed.' });
       return;

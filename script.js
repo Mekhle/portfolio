@@ -516,10 +516,23 @@
     return (text || '').trim().split(/\s+/).filter(Boolean).length;
   }
 
+  let statusTimer = null;
   function setFormStatus(state, message) {
     if (!statusEl) return;
+    if (statusTimer) {
+      clearTimeout(statusTimer);
+      statusTimer = null;
+    }
     statusEl.dataset.state = state;
     statusEl.textContent = message;
+    if (state === 'success' || state === 'error') {
+      const delay = state === 'success' ? 6000 : 8000;
+      statusTimer = setTimeout(() => {
+        statusEl.textContent = '';
+        delete statusEl.dataset.state;
+        statusTimer = null;
+      }, delay);
+    }
   }
 
   function updateWordHint() {
@@ -548,9 +561,14 @@
         return;
       }
       const emailOk = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email);
-      const domain = email.split('@')[1] || '';
+      const [localPart = '', domain = ''] = email.split('@');
+      const FAKE_LOCAL_PARTS = new Set(['test', 'testing', 'fake', 'demo', 'example', 'asdf', 'qwerty', 'abc', 'xyz', 'admin', 'noreply', 'no-reply', 'null', 'none', 'spam']);
       if (!emailOk) {
         setFormStatus('error', 'Please enter a valid email address.');
+        return;
+      }
+      if (FAKE_LOCAL_PARTS.has(localPart)) {
+        setFormStatus('error', 'Please enter your real email address (placeholder addresses like test@ are not allowed).');
         return;
       }
       if (DISPOSABLE_DOMAINS.has(domain)) {
