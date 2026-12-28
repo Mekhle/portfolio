@@ -5580,3 +5580,19 @@ html {
   transform-origin: left center;
   will-change: transform;
 }
+
+/* ================= BALANCED SECTION VERTICAL SPACING ================= */
+.sec {
+  padding: clamp(56px, 6.5vw, 84px) 0 !important;
+}
+.sec-head {
+  margin-bottom: clamp(28px, 3.8vw, 44px) !important;
+}
+@media (max-width: 640px) {
+  .sec {
+    padding: 48px 0 !important;
+  }
+  .sec-head {
+    margin-bottom: 24px !important;
+  }
+}
