@@ -876,7 +876,7 @@
           ? repos.filter(r => String(r.name || '').toLowerCase() !== 'flask_app' && String(r.language || '').toLowerCase() !== 'python')
           : [];
         if (filteredRepos.length > 0) {
-          if (latestEl) latestEl.textContent = filteredRepos[0].name;
+          if (latestEl) latestEl.innerHTML = String(filteredRepos[0].name || '').replace(/([_-])/g, '$1<wbr>');
           const describeRepo = r => {
             if (r.description && r.description.trim()) return r.description.trim();
             const clean = String(r.name || 'Project').replace(/[_-]+/g, ' ');

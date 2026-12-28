@@ -5271,3 +5271,30 @@ html, body, .site-shell {
     line-height: 1.65;
   }
 }
+
+
+/* ================= JUSTIFIED CONTENT & MOBILE GITHUB WRAP FIX ================= */
+/* Clean justified alignment on paragraph & bullet content (no awkward hyphenation) */
+.hero-lead,
+.manifesto-prose p,
+.dossier-desc,
+.case-block p,
+.cap-panel p,
+.exp-bullets li,
+.ticket-lead {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: none;
+}
+
+/* Fix mid-word break in GitHub Latest Public Repo stat on mobile */
+.gh-stat b {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+@media (max-width: 640px) {
+  #gh-latest {
+    font-size: 15px;
+    line-height: 1.3;
+  }
+}
