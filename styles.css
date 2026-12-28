@@ -5087,3 +5087,187 @@ img {
   font-family: var(--font-body);
   font-size: 14.5px;
 }
+
+
+/* ================= LIVE QA & RESPONSIVE POLISH FIXES ================= */
+/* 1) Fix Experience & Education bullets: left-align + remove stray em-dash under gold dot */
+.exp-bullets li {
+  text-align: left;
+  text-justify: auto;
+  hyphens: none;
+  padding-left: 18px;
+}
+.exp-bullets li::before {
+  content: '' !important;
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* 2) Prevent floating scroll-to-top button from ever overlapping footer GitHub icon */
+.footer {
+  padding-bottom: 30px;
+}
+.footer-row {
+  padding-right: 76px;
+}
+.to-top-btn {
+  right: 20px;
+  bottom: 22px;
+  z-index: 600;
+}
+
+/* 3) Reset default <p> margin inside About Me CSS grid so column spacing is exact */
+.manifesto-prose p {
+  margin: 0;
+}
+
+/* 4) Gently improve readability of adjacent flanking carousel cards */
+.deck-card.is-prev,
+.deck-card.is-next {
+  opacity: 0.56 !important;
+}
+
+/* 5) Prevent hero decorative rings or edge overflow on narrow phones & laptops */
+html, body, .site-shell {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  .arch-orbit-1 {
+    max-width: 84vw !important;
+    max-height: 84vw !important;
+  }
+  .arch-orbit-2 {
+    max-width: 94vw !important;
+    max-height: 94vw !important;
+  }
+  .dossier-side,
+  .dossier .case-block {
+    padding: 16px 14px;
+  }
+  .footer-row {
+    padding-right: 0;
+    padding-bottom: 64px;
+  }
+  .to-top-btn {
+    right: 16px;
+    bottom: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+/* ================= DESKTOP + MOBILE OVERFLOW & RESPONSIVE HARDENING ================= */
+/* Prevent #hero-visual / #home inner width overflow caused by floating badges & rings */
+.hero {
+  overflow-x: clip;
+}
+.hero-visual {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.badge-tl {
+  left: 6px;
+}
+.badge-br {
+  right: 6px;
+}
+
+/* Prevent #gh-proof & #gh-repo-grid inner width overflow */
+.gh-proof {
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.gh-metrics > *,
+.gh-repo-grid > *,
+.gh-repo-card,
+.exp-card,
+.client-card,
+.ts-card,
+.dossier-main,
+.dossier-side,
+.dossier .case-block {
+  min-width: 0;
+  box-sizing: border-box;
+}
+.gh-repo-name,
+.gh-repo-desc,
+.gh-stat b {
+  overflow-wrap: anywhere;
+}
+
+/* Tablet responsive polish (<= 900px) */
+@media (max-width: 900px) {
+  .proj-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .p-idx-btn:nth-child(4n) {
+    border-right: 1px solid var(--hairline);
+  }
+  .p-idx-btn:nth-child(2n) {
+    border-right: none;
+  }
+  .gh-repo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile responsive polish (<= 640px / 390px phones) */
+@media (max-width: 640px) {
+  .hero-visual {
+    overflow: hidden;
+    padding: 14px 0 18px;
+  }
+  .float-badge {
+    padding: 8px 11px;
+    font-size: 12px;
+    max-width: 78%;
+  }
+  .badge-tl {
+    top: 10px;
+    left: 8px;
+  }
+  .badge-br {
+    bottom: 10px;
+    right: 8px;
+  }
+  .gh-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .gh-repo-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    text-align: center;
+    justify-content: center;
+  }
+  .hero-stats-inline {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+  .dossier-title {
+    font-size: 24px;
+    line-height: 1.22;
+  }
+  .dossier-desc,
+  .dossier-feats li,
+  .case-block p,
+  .exp-bullets li,
+  .manifesto-prose,
+  .manifesto-prose p,
+  .cap-panel p {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+}

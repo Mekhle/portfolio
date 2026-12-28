@@ -859,7 +859,7 @@
       try {
         const [uRes, rRes] = await Promise.all([
           fetch('https://api.github.com/users/VirendraMekhle'),
-          fetch('https://api.github.com/users/VirendraMekhle/repos?sort=updated&per_page=3')
+          fetch('https://api.github.com/users/VirendraMekhle/repos?sort=updated&per_page=10')
         ]);
         const user = uRes && uRes.ok ? await uRes.json() : null;
         const repos = rRes && rRes.ok ? await rRes.json() : null;
@@ -872,15 +872,18 @@
           }
           if (badgeEl) badgeEl.textContent = 'Live GitHub API';
         }
-        if (Array.isArray(repos) && repos.length > 0) {
-          if (latestEl) latestEl.textContent = repos[0].name;
+        const filteredRepos = Array.isArray(repos)
+          ? repos.filter(r => String(r.name || '').toLowerCase() !== 'flask_app' && String(r.language || '').toLowerCase() !== 'python')
+          : [];
+        if (filteredRepos.length > 0) {
+          if (latestEl) latestEl.textContent = filteredRepos[0].name;
           const describeRepo = r => {
             if (r.description && r.description.trim()) return r.description.trim();
             const clean = String(r.name || 'Project').replace(/[_-]+/g, ' ');
             const lang = r.language ? `${r.language} ` : '';
             return `${lang}implementation for ${clean} — view source code and commit history on GitHub.`;
           };
-          gridEl.innerHTML = repos.slice(0, 3).map(r => `
+          gridEl.innerHTML = filteredRepos.slice(0, 3).map(r => `
             <a class="gh-repo-card" href="${r.html_url}" target="_blank" rel="noopener noreferrer">
               <div class="gh-repo-top">
                 <span class="gh-repo-name">${r.name}</span>
