@@ -5597,19 +5597,19 @@ html {
   }
 }
 
-/* ================= MOBILE CLEAN LEFT ALIGNMENT (NO JUSTIFY WORD RIVERS) ================= */
-@media (max-width: 640px) {
-  .hero-lead,
-  .manifesto-prose p,
-  .dossier-desc,
-  .case-block p,
-  .cap-panel p,
-  .exp-bullets li,
-  .ticket-lead {
-    text-align: left !important;
-    text-justify: auto !important;
-    text-wrap: pretty;
-    word-spacing: normal !important;
-    hyphens: none !important;
-  }
+
+/* ================= JUSTIFIED CONTENT EVERYWHERE (DESKTOP + MOBILE) ================= */
+.hero-lead,
+.manifesto-prose p,
+.dossier-desc,
+.case-block p,
+.cap-panel p,
+.exp-bullets li,
+.client-body p,
+.ticket-lead,
+.t-quote {
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
