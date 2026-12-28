@@ -444,14 +444,16 @@ section[id] { scroll-margin-top: 86px; }
   padding: clamp(78px, 9.5vw, 132px) 0;
   border-bottom: 1px solid var(--hairline);
 }
-.sec-obsidian { background: rgba(19, 16, 24, 0.84); backdrop-filter: blur(8px); }
+.sec-obsidian { background: #131018; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .sec-velvet {
-  background: linear-gradient(180deg, rgba(44, 40, 48, 0.86) 0%, rgba(27, 23, 34, 0.90) 100%);
-  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, #27222D 0%, #191520 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .sec-plum {
-  background: linear-gradient(135deg, rgba(59, 47, 71, 0.88) 0%, rgba(27, 23, 34, 0.92) 100%);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #33283E 0%, #191520 100%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .sec-head {
@@ -5384,4 +5386,197 @@ html, body, .site-shell {
     font-size: 20px;
     line-height: 1;
   }
+}
+
+
+/* ================= EDITORIAL BOX-FREE TECH STACK TAGS (SITE-WIDE) ================= */
+/* 1) 06 / Tech Stack: clean borderless categories (zero card box/bg/shadow) + sleek rounded pills */
+#skills .ts-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px 32px !important;
+  align-items: start !important;
+}
+
+#skills .ts-card {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(243, 191, 76, 0.24) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 16px 0 4px !important;
+  gap: 12px !important;
+  transition: border-color 0.22s ease !important;
+}
+
+#skills .ts-card:hover {
+  border-top-color: rgba(243, 191, 76, 0.72) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+#skills .ts-card h3 {
+  font-size: 11.5px !important;
+  letter-spacing: 0.14em !important;
+  color: var(--gold) !important;
+}
+
+#skills .ts-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#skills .ts-pills span {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 6px 14px !important;
+  margin: 0 !important;
+  background: rgba(18, 15, 24, 0.88) !important;
+  border: 1px solid rgba(244, 239, 230, 0.14) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: rgba(244, 239, 230, 0.92) !important;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease !important;
+}
+
+#skills .ts-pills span::before,
+#skills .ts-pills span::after {
+  content: none !important;
+  display: none !important;
+}
+
+#skills .ts-pills span:hover {
+  border-color: rgba(243, 191, 76, 0.62) !important;
+  background: rgba(243, 191, 76, 0.10) !important;
+  color: var(--gold) !important;
+}
+
+/* 2) 02 / Featured Projects & 03 / Capabilities: clean gold bullet + stack text only (no box, no pill, no underline) */
+.tags,
+.cap-panel-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 8px 18px !important;
+}
+
+.tag,
+.cap-panel-tags span {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-body) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: rgba(244, 239, 230, 0.90) !important;
+  transition: color 0.2s ease !important;
+}
+
+.tag::before,
+.cap-panel-tags span::before {
+  content: '' !important;
+  display: inline-block !important;
+  width: 4.5px !important;
+  height: 4.5px !important;
+  border-radius: 50% !important;
+  background: var(--gold) !important;
+  flex-shrink: 0 !important;
+  opacity: 0.85 !important;
+}
+
+.tag::after,
+.cap-panel-tags span::after {
+  content: none !important;
+  display: none !important;
+}
+
+.tag:hover,
+.cap-panel-tags span:hover {
+  color: var(--gold) !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+@media (max-width: 1024px) {
+  #skills .ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 26px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #skills .ts-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  #skills .ts-card {
+    padding: 14px 0 2px !important;
+    gap: 10px !important;
+  }
+  #skills .ts-pills {
+    gap: 7px !important;
+  }
+  #skills .ts-pills span {
+    padding: 5px 12px !important;
+    font-size: 12.5px !important;
+  }
+  .tags,
+  .cap-panel-tags {
+    gap: 6px 14px !important;
+  }
+  .tag,
+  .cap-panel-tags span {
+    font-size: 13px !important;
+  }
+}
+
+/* ================= SMOOTH 60FPS SCROLL PERFORMANCE OVERRIDES ================= */
+/* Native hardware-composited scrolling: zero scroll-behavior conflict, zero full-page backdrop-filter GPU stalls */
+html {
+  scroll-behavior: auto !important;
+}
+
+.sec,
+.sec-obsidian,
+.sec-velvet,
+.sec-plum,
+.dossier,
+.dossier-side,
+.dossier .case-block,
+.cap-tab-stage,
+.cap-tab,
+.exp-card,
+.gh-proof,
+.gh-repo-card,
+.client-card,
+.ticket-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#progress-rail {
+  transform-origin: left center;
+  will-change: transform;
 }

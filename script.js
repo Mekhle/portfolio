@@ -439,49 +439,39 @@
 
   // Bottom app bar active sync & floating back-to-top button
   const toTopBtn = document.getElementById('to-top-btn');
-  const mbItems = [];
-  const mbSections = ['home', 'projects', 'websites', 'skills', 'contact'];
-  const syncAppChrome = () => {
-    const y = window.scrollY;
-    if (toTopBtn) toTopBtn.classList.toggle('visible', y > 480);
-    if (mbItems.length) {
-      let current = 'home';
-      mbSections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) current = id;
-      });
-      mbItems.forEach(item => item.classList.toggle('active', item.dataset.sec === current));
-    }
-  };
-  window.addEventListener('scroll', syncAppChrome, { passive: true });
-  syncAppChrome();
-  if (toTopBtn) {
-    toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-
-
-
-  // ================= SCROLL PROGRESS, FLOATING NAV & SCROLLSPY =================
+  // ================= UNIFIED RAF-THROTTLED SCROLL CHROME, PROGRESS & SCROLLSPY =================
   const rail = document.getElementById('progress-rail');
   const navBar = document.getElementById('nav-bar');
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    rail.style.width = `${(h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100}%`;
-    if (navBar) navBar.classList.toggle('scrolled', h.scrollTop > 40);
-  }, { passive: true });
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  let lastNavId = null;
+  let scrollTicking = false;
+  let sectionOffsets = [];
+  let maxScroll = 1;
 
-  (function initNavAndKeys() {
-    const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-    const sections = Array.from(document.querySelectorAll('section[id]'));
-    let lastNavId = null;
-    function updateActiveNav() {
-      const y = Math.floor(window.scrollY + Math.min(240, window.innerHeight * 0.28));
-      let currentId = '';
-      for (let i = 0; i < sections.length; i++) {
-        if (y >= sections[i].offsetTop) currentId = '#' + sections[i].id;
-      }
-      if (currentId === '#home' || currentId === '#contact') currentId = '';
-      if (currentId === lastNavId) return;
+  function cacheLayoutMetrics() {
+    const h = document.documentElement;
+    maxScroll = Math.max(1, h.scrollHeight - h.clientHeight);
+    sectionOffsets = sections.map(sec => ({ id: '#' + sec.id, top: sec.offsetTop }));
+  }
+
+  function onScrollFrame() {
+    scrollTicking = false;
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    if (toTopBtn) toTopBtn.classList.toggle('visible', y > 480);
+    if (navBar) navBar.classList.toggle('scrolled', y > 40);
+    if (rail) {
+      const pct = Math.min(1, Math.max(0, y / maxScroll));
+      rail.style.width = '100%';
+      rail.style.transform = `scaleX(${pct})`;
+    }
+    const probe = y + Math.min(240, window.innerHeight * 0.28);
+    let currentId = '';
+    for (let i = 0; i < sectionOffsets.length; i++) {
+      if (probe >= sectionOffsets[i].top) currentId = sectionOffsets[i].id;
+    }
+    if (currentId === '#home' || currentId === '#contact') currentId = '';
+    if (currentId !== lastNavId) {
       lastNavId = currentId;
       navAnchors.forEach(a => a.classList.remove('active'));
       if (currentId) {
@@ -489,11 +479,24 @@
         if (hit) hit.classList.add('active');
       }
     }
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    window.addEventListener('resize', updateActiveNav);
-    updateActiveNav();
+  }
 
-  })();
+  function requestScrollSync() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  }
+
+  cacheLayoutMetrics();
+  window.addEventListener('scroll', requestScrollSync, { passive: true });
+  window.addEventListener('resize', () => { cacheLayoutMetrics(); requestScrollSync(); }, { passive: true });
+  window.addEventListener('load', () => { cacheLayoutMetrics(); requestScrollSync(); });
+  onScrollFrame();
+
+  if (toTopBtn) {
+    toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
 
   // ================= VERCEL /api/contact FORM =================
   const form = document.getElementById('contact-form');
@@ -526,7 +529,7 @@
     if (typeof THREE === 'undefined' || !canvas || !heroSec) return;
     try {
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       const sizeCanvas = () => {
         const w = heroSec.clientWidth || window.innerWidth;
         const h = heroSec.clientHeight || window.innerHeight;
@@ -557,8 +560,25 @@
         camera.updateProjectionMatrix();
       });
 
+      let heroVisible = true;
+      let heroRafId = null;
+      if ('IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver(entries => {
+          heroVisible = entries[0] && entries[0].isIntersecting;
+          if (heroVisible && !heroRafId && !document.hidden) animate();
+        }, { threshold: 0.01 });
+        heroObs.observe(heroSec);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && heroVisible && !heroRafId) animate();
+      });
+
       function animate() {
-        requestAnimationFrame(animate);
+        if (!heroVisible || document.hidden) {
+          heroRafId = null;
+          return;
+        }
+        heroRafId = requestAnimationFrame(animate);
         const posAttr = pGeo.getAttribute('position');
         for (let i = 0; i < count; i++) {
           let ny = posAttr.getY(i) + speeds[i];
@@ -580,9 +600,9 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -792,21 +812,21 @@
     draw();
   })();
 
-  // ================= 3) LENIS SMOOTH SCROLL + GSAP ENTRANCES =================
+  // ================= 3) NATIVE SMOOTH ANCHOR SCROLL + GSAP ENTRANCES =================
   (function initSmoothMotion() {
-    if (typeof Lenis !== 'undefined') {
-      try {
-        const lenis = new Lenis({ duration: 1.05, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-          a.addEventListener('click', e => {
-            const target = document.querySelector(a.getAttribute('href'));
-            if (target) { e.preventDefault(); lenis.scrollTo(target, { offset: -86 }); }
-          });
-        });
-      } catch (e) {}
-    }
+    // Native compositor scrolling avoids main-thread wheel lag/hanging; smooth-scroll only on #anchor clicks
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 82);
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
 
     if (typeof gsap !== 'undefined') {
       try {
