@@ -5596,3 +5596,20 @@ html {
     margin-bottom: 24px !important;
   }
 }
+
+/* ================= MOBILE CLEAN LEFT ALIGNMENT (NO JUSTIFY WORD RIVERS) ================= */
+@media (max-width: 640px) {
+  .hero-lead,
+  .manifesto-prose p,
+  .dossier-desc,
+  .case-block p,
+  .cap-panel p,
+  .exp-bullets li,
+  .ticket-lead {
+    text-align: left !important;
+    text-justify: auto !important;
+    text-wrap: pretty;
+    word-spacing: normal !important;
+    hyphens: none !important;
+  }
+}
