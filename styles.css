@@ -5613,3 +5613,67 @@ html {
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+/* ================= DESKTOP NAV SOCIALS & MOBILE FOOTER ALIGNMENT ================= */
+.nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(244, 239, 230, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(244, 239, 230, 0.14);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-social-btn:hover {
+  color: var(--gold);
+  border-color: rgba(243, 191, 76, 0.65);
+  background: rgba(243, 191, 76, 0.10);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1080px) {
+  .nav-socials {
+    display: none !important;
+  }
+}
+
+/* Align mobile footer social icons on the same horizontal row as the ^ scroll-to-top button (no dead space below) */
+@media (max-width: 640px) {
+  .footer {
+    padding: 22px 0 22px !important;
+  }
+  .footer-row {
+    gap: 14px !important;
+    padding-bottom: 0 !important;
+  }
+  .footer-icons {
+    align-items: center !important;
+  }
+  .footer-icon-btn {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .to-top-btn,
+  #to-top-btn {
+    width: 40px !important;
+    height: 40px !important;
+    right: 16px !important;
+    bottom: 22px !important;
+  }
+}
