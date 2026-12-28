@@ -478,13 +478,13 @@ section[id] { scroll-margin-top: 86px; }
 /* ================= 01 / EDITORIAL MANIFESTO ================= */
 .manifesto-statement {
   font-family: var(--font-serif);
-  font-size: clamp(28px, 4.1vw, 54px);
-  line-height: 1.18;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.22;
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--ivory);
-  max-width: 1080px;
-  margin: 22px 0 44px;
+  max-width: 980px;
+  margin: 18px 0 34px;
 }
 .manifesto-statement em {
   font-style: italic;
@@ -492,17 +492,18 @@ section[id] { scroll-margin-top: 86px; }
 }
 .manifesto-foot {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 48px;
-  padding-top: 34px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+  align-items: start;
+  padding-top: 30px;
   border-top: 1px solid var(--hairline);
 }
 .manifesto-prose {
-  font-size: 16px;
-  line-height: 1.75;
-  color: rgba(244, 239, 230, 0.82);
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: rgba(244, 239, 230, 0.84);
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 .stat-rail {
   display: grid;
@@ -4145,7 +4146,7 @@ html, body, .site-shell {
 /* 06 / Tech Stack — Matching vm.html (image_968c5a.png) */
 .ts-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .ts-card {
@@ -4896,4 +4897,193 @@ img {
 }
 @media print {
   body { display: none !important; }
+}
+
+
+/* ================= UNIFIED PROJECT DOSSIER LAYOUT & TYPOGRAPHY ================= */
+.dossier {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--hairline-gold);
+  border-bottom: 1px solid var(--hairline);
+}
+.dossier-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: stretch;
+}
+.dossier-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dossier-main .mono,
+.dossier-side .dossier-kicker,
+.case-block .mono {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+}
+.dossier-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--ivory);
+  margin: 10px 0 14px;
+}
+.dossier-desc,
+.dossier-feats li,
+.case-block p {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.68;
+  color: rgba(244, 239, 230, 0.86);
+}
+.dossier-desc {
+  margin: 0 0 20px;
+}
+.dossier-side {
+  background: rgba(44, 40, 48, 0.48);
+  border: 1px solid rgba(158, 135, 184, 0.22);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.dossier-feats {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.dossier-feats li {
+  position: relative;
+  padding-left: 18px;
+}
+.dossier-feats li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 8px;
+  height: 1.5px;
+  background: var(--gold);
+}
+.dossier-links {
+  margin-top: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.dossier .case-triad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.dossier .case-block {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(44, 40, 48, 0.48);
+  border: 1px solid rgba(158, 135, 184, 0.22);
+}
+.dossier .case-block .mono {
+  margin-bottom: 8px;
+}
+.dossier .case-block p {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .dossier-top {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .dossier .case-triad {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+
+/* ================= SITE-WIDE UNIFIED CONTENT TYPOGRAPHY ================= */
+:root {
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Unified primary body paragraphs & bullets across all sections */
+.hero-lead,
+.manifesto-prose,
+.manifesto-prose p,
+.dossier-desc,
+.dossier-feats li,
+.case-block p,
+.cap-panel p,
+.exp-bullets li,
+.ticket-lead {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+/* Unified compact card blurbs (carousel, GitHub cards, live client cards) */
+.deck-desc,
+.gh-repo-desc,
+.client-body p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+/* Unified tech-stack pills across Projects, Capabilities, and Tech Stack */
+.tag,
+.cap-panel-tags span,
+.ts-pills span {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Unified small section kickers & card eyebrow labels */
+.mono,
+.dossier-main .mono,
+.dossier-side .dossier-kicker,
+.case-block .mono {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Form inputs & contact metadata aligned to same body family */
+.tk-field input,
+.tk-field textarea,
+.tm-val {
+  font-family: var(--font-body);
+  font-size: 14.5px;
 }

@@ -3,101 +3,223 @@
     {
       num: '01',
       group: 'erp',
-      title: 'Fireworks ERP & GST Accounting',
-      short: 'ERP Accounting',
-      cat: 'Enterprise ERP · PHP & MySQL',
+      title: 'SpiderSale ERP & Android Field Suite',
+      short: 'SpiderSale ERP',
+      cat: 'Enterprise ERP · PHP, MySQL & Android',
       img: 'images/proj_erp.jpg',
-      summary: 'A unified commercial billing and accounting platform built to replace manual ledgers for a fireworks trading operation. Covers the full order-to-ledger cycle with instant GST-ready PDF voucher generation.',
-      problem: 'High-volume seasonal billing and party ledgers were tracked manually in disconnected spreadsheets prone to GST and balance drift.',
-      arch: 'Normalized MySQL double-entry ledger schema behind a role-gated PHP & AJAX ERP with automated PDF voucher rendering.',
-      impact: 'Unified quotations, invoices, purchase returns, and daily closing stock reports into a single auditable multi-user workflow.',
+      summary: 'Full-featured sales and ERP platform handling order intake, GST-ready billing, stock control, customer ledgers, and daily revenue analytics for multi-role teams—paired with REST APIs synced to companion Android field applications.',
+      problem: 'Multi-role sales, accounting, and field teams needed live inventory synchronization, GST-ready invoicing, and unified customer ledgers across web and mobile.',
+      arch: 'Normalized MySQL ledger schema behind a role-gated PHP & JavaScript ERP web suite exposing REST APIs to companion Android field apps.',
+      impact: 'Unified quotations, GST billing, real-time stock control, customer ledgers, and daily analytics across admin, accountant, and field sales roles.',
       access: 'Private Commercial Deployment',
       repo: 'https://github.com/VirendraMekhle',
       features: [
-        'Quotations, sale orders, invoices & returns',
-        'Purchase workflows & debit/credit notes',
-        'Customer ledgers & journal entries',
-        'Filtered daily sales, stock & balance reports',
-        'GST-compliant PDF voucher printing',
-        'Role-based multi-user access control'
+        'Order intake, GST-ready invoicing & returns',
+        'Multi-role dashboards (admin, accountant, sales)',
+        'Customer ledgers, stock control & daily analytics',
+        'REST API sync with companion Android field apps'
       ],
-      stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'jQuery']
+      stack: ['PHP', 'MySQL', 'Android', 'JavaScript (ES6+)', 'Bootstrap', 'REST API', 'RBAC', 'Schema Design']
     },
     {
       num: '02',
       group: 'mobile',
-      title: 'Offline-First Smart Parking',
+      title: 'Offline-First Smart Parking App',
       short: 'Smart Parking',
-      cat: 'Android · Kotlin & Compose',
+      cat: 'Android · Kotlin & Jetpack Compose',
       img: 'images/proj_mobile.jpg',
-      summary: 'A resilient Android ticketing and parking operations app designed to run smoothly even with zero connectivity, keeping entry/exit logging alive and syncing automatically via REST APIs once back online.',
+      summary: 'Resilient Android ticketing and parking operations app built to run smoothly with zero connectivity, keeping vehicle entry/exit logging alive locally in Room DB and syncing automatically via OkHttp REST APIs once back online.',
       problem: 'Parking gates frequently lose cellular signal, causing cloud-only ticketing apps to stall vehicle queues at entry and exit.',
-      arch: 'Kotlin & Jetpack Compose Android client with local offline persistence queue and automatic background REST reconciliation.',
+      arch: 'Kotlin & Jetpack Compose Android client backed by Room DB/SQLite local persistence and automatic OkHttp background REST reconciliation.',
       impact: 'Eliminated connectivity downtime at active gates with instant digital ticketing and zero-loss cloud sync on reconnect.',
       access: 'Production Field Android App',
       repo: 'https://github.com/VirendraMekhle',
       features: [
-        'Seamless online & offline operation',
-        'Fast vehicle entry & exit logging',
-        'Instant digital entry ticketing',
-        'Automatic local-to-cloud API sync'
+        'Full offline-first entry & exit logging',
+        'Local persistence with Room DB/SQLite',
+        'Instant digital ticket generation',
+        'Automatic background sync via OkHttp REST APIs'
       ],
-      stack: ['Kotlin', 'Java', 'Jetpack Compose', 'REST API']
+      stack: ['Kotlin', 'Jetpack Compose', 'Room DB/SQLite', 'OkHttp', 'REST API', 'JSON']
     },
     {
       num: '03',
+      group: 'ai',
+      title: 'AI Lead-Generation & Outreach CRM',
+      short: 'AI LeadGen CRM',
+      cat: 'AI Automation · PHP · MySQL · LLMs',
+      img: 'images/proj_agent_ecom.jpg',
+      summary: 'Zero-paid-API internal AI CRM combining a PHP/MySQL CRM dashboard with Playwright browser automation, CSV/XLSX ingestion, local Ollama & Groq LLM prospect scoring, Click-to-Call queues, and automated SMTP/WhatsApp outreach.',
+      problem: 'Finding qualified software leads and preparing tailored call briefs manually consumed hours every day across sales operations.',
+      arch: 'PHP & MySQL CRM backend integrated with local Playwright automation and Ollama, Groq, and Gemini LLM scoring pipelines, Click-to-Call queues, and PHPMailer/WhatsApp outreach.',
+      impact: 'Automated prospect discovery, structured call brief generation, and multi-channel follow-ups end to end without paid AI subscriptions.',
+      access: 'Internal AI Automation Suite',
+      repo: 'https://github.com/VirendraMekhle',
+      features: [
+        'Playwright browser automation with freshness filters',
+        'CSV/XLSX ingestion & prospect deduplication',
+        'Local Ollama & Groq LLM scoring + call briefs',
+        'Click-to-Call queue with SMTP & WhatsApp outreach'
+      ],
+      stack: ['PHP', 'MySQL', 'Ollama (Local LLMs)', 'Groq API', 'Gemini API', 'Playwright', 'AI Agent Workflows', 'PHPMailer/SMTP']
+    },
+    {
+      num: '04',
+      group: 'fintech',
+      title: 'Live Market Data Dashboard',
+      short: 'Trading Feed',
+      cat: 'Fintech APIs · Upstox & Zerodha Kite',
+      img: 'images/proj_wallet.jpg',
+      summary: 'Internal web dashboard integrating Upstox and Zerodha Kite live trading APIs to fetch, normalize, and monitor real-time market values and instrument feeds continuously.',
+      problem: 'Tracking live market values across multiple broker feeds required fragmented session logins and lacked a unified real-time view.',
+      arch: 'PHP, MySQL & JavaScript dashboard backed by authenticated REST integrations normalizing Upstox and Zerodha Kite session tokens and live instrument feeds.',
+      impact: 'Centralized continuous trading data visibility and instrument monitoring with reliable authenticated feed updates.',
+      access: 'Internal Fintech Dashboard',
+      repo: 'https://github.com/VirendraMekhle',
+      features: [
+        'Upstox API live instrument integration',
+        'Zerodha Kite API market feed sync',
+        'Normalized real-time value monitoring',
+        'Authenticated API session management'
+      ],
+      stack: ['Upstox API', 'Zerodha Kite API', 'REST API', 'JSON', 'JWT', 'JavaScript (ES6+)', 'PHP', 'MySQL']
+    },
+    {
+      num: '05',
+      group: 'mobile',
+      title: 'WhatsApp Session Automation & SBMChat',
+      short: 'SBMChat',
+      cat: 'Node.js · whatsapp-web.js · Flutter',
+      img: 'images/proj_sbmchat.jpg',
+      summary: 'Node.js session automation backend (whatsapp-web.js) managing persistent WhatsApp sessions and programmatic message dispatch, paired with SBMChat—a cross-platform Flutter messaging client connected via REST APIs.',
+      problem: 'Operations teams spent hours manually sending repetitive customer updates and follow-ups over WhatsApp without session persistence.',
+      arch: 'Node.js service powered by whatsapp-web.js exposing REST endpoints consumed by a clean Flutter & Dart client for automated WhatsApp workflows.',
+      impact: 'Automated outbound WhatsApp messaging workflows with persistent session management and a fast mobile chat interface.',
+      access: 'Production Automation & Flutter App',
+      repo: 'https://github.com/VirendraMekhle',
+      features: [
+        'Persistent WhatsApp sessions via whatsapp-web.js',
+        'Programmatic message dispatch over REST APIs',
+        'Cross-platform Flutter & Dart chat UI',
+        'Automated customer outreach workflows'
+      ],
+      stack: ['Node.js', 'whatsapp-web.js', 'Flutter', 'Dart', 'REST API', 'JSON']
+    },
+    {
+      num: '06',
+      group: 'erp',
+      title: 'Kailashi Traders — POS & Billing',
+      short: 'Kailashi POS',
+      cat: 'Retail POS · PHP, MySQL & Barcode',
+      img: 'images/proj_technest.jpg',
+      summary: 'Dedicated point-of-sale billing software supporting fast counter checkout, barcode-assisted item entry, GST-ready invoice printing, sales returns, real-time stock deduction, and party-wise ledgers.',
+      problem: 'Busy retail counters needed instant barcode billing, return handling, and accurate daily party balances without slow manual lookups.',
+      arch: 'PHP & MySQL POS engine with AJAX barcode lookup, jQuery counter shortcuts, printable GST receipts, and automated ledger updates.',
+      impact: 'Accelerated counter checkout and unified party-wise customer ledgers, payment tracking, and daily/monthly balance reporting.',
+      access: 'Production Retail POS',
+      repo: 'https://github.com/VirendraMekhle',
+      features: [
+        'Fast counter checkout & barcode item entry',
+        'GST-ready invoice printing & sales returns',
+        'Real-time stock deduction',
+        'Party-wise ledgers & daily/monthly reports'
+      ],
+      stack: ['PHP', 'MySQL', 'JavaScript (ES6+)', 'jQuery', 'Bootstrap', 'Barcode Scanning']
+    },
+    {
+      num: '07',
       group: 'erp',
       title: 'ColdStorage Real-Time Inventory',
       short: 'ColdStorage ERP',
-      cat: 'Logistics ERP · Companion App',
+      cat: 'Logistics ERP · PHP & Android',
       img: 'images/proj_storage.jpg',
-      summary: 'Real-time warehouse tracking built for produce and goods cold-storage facilities. Manages inward/outward movement, lot-wise allocations, party accounts, and field staff operations via a companion Android app.',
+      summary: 'Real-time warehouse tracking built for produce and goods cold-storage facilities—managing inward/outward movement, lot-wise chamber allocations, party accounts, and field operations via a companion Android app.',
       problem: 'Tracking perishable lots, chamber allocations, and party accounts across paper registers created slow dispatch reconciliation.',
-      arch: 'PHP & MySQL inventory ledger paired with a companion Android app for floor staff to log live inward and outward movement.',
+      arch: 'PHP & MySQL inventory ledger with stored procedures and REST APIs paired with a companion Android app for floor staff.',
       impact: 'Delivered real-time party-wise and lot-wise visibility alongside automated account statements and daily operational reports.',
       access: 'Private Enterprise Deployment',
       repo: 'https://github.com/VirendraMekhle',
       features: [
         'Live inward & outward movement logs',
-        'Party-wise and lot-wise inventory',
+        'Party-wise and lot-wise chamber inventory',
         'Automated ledgers & account statements',
-        'Daily operational & business reports',
-        'Companion Android app for field teams'
+        'Companion Android app for floor staff'
       ],
-      stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap']
+      stack: ['PHP', 'MySQL', 'Android', 'JavaScript (ES6+)', 'Bootstrap', 'REST API', 'Stored Procedures']
     },
     {
-      num: '04',
+      num: '08',
       group: 'web',
-      title: 'Agent-Driven Fireworks Commerce',
-      short: 'Agent E-Commerce',
-      cat: 'Marketplace · Web & Android',
-      img: 'images/proj_agent_ecom.jpg',
-      summary: 'A dual-channel commerce platform powered by reference agents who place orders on behalf of customers, paired with a central admin hub managing fulfillment, stock, ledgers, and an Android companion app.',
-      problem: 'Field agents took wholesale orders over phone calls, leaving admin teams without centralized stock visibility or commission tracking.',
-      arch: 'PHP, MySQL & AJAX web storefront + central admin fulfillment hub synced with a companion Android ordering app.',
-      impact: 'Streamlined reference-agent ordering, live catalog stock deductions, and integrated party ledger accounting across web and mobile.',
-      access: 'Private Commercial Platform',
+      title: 'Meridian Festive — Fireworks E-Commerce',
+      short: 'Meridian Festive',
+      cat: 'Marketplace · PHP, MySQL & Android',
+      img: 'images/client_dayan.jpg',
+      summary: 'Production fireworks e-commerce storefront and unified admin portal supporting catalog browsing, cart/checkout, reference-agent order intake, delivery tracking, stock control, and customer ledgers.',
+      problem: 'Wholesale and seasonal orders placed over phone calls left admin teams without centralized stock visibility or agent tracking.',
+      arch: 'PHP, MySQL & AJAX storefront + unified admin fulfillment dashboard paired with an Android WebView companion ordering app.',
+      impact: 'Streamlined agent-based and direct ordering, live catalog stock deductions, and integrated party ledger accounting across web and mobile.',
+      access: 'Production Commercial Platform',
       repo: 'https://github.com/VirendraMekhle',
       features: [
-        'Reference-agent ordering workflows',
-        'Centralized order & delivery hub',
-        'Real-time stock & catalog control',
-        'Integrated accounts & ledgers',
-        'Web storefront + companion Android app'
+        'Catalog browsing, cart & checkout workflow',
+        'Agent-based order intake & delivery tracking',
+        'Unified admin stock & customer ledger hub',
+        'Responsive web storefront + Android companion'
       ],
-      stack: ['PHP', 'MySQL', 'AJAX', 'JavaScript', 'Android']
+      stack: ['PHP', 'MySQL', 'Android WebView', 'AJAX', 'HTML5', 'CSS3', 'Bootstrap']
     },
     {
-      num: '05',
+      num: '09',
+      group: 'web',
+      title: 'PurpleSpareX Marketplace',
+      short: 'PurpleSpareX',
+      cat: 'E-Commerce · Spare Parts Portal',
+      img: 'images/client_purplesparex.jpg',
+      summary: 'Live mobile spare parts marketplace featuring category and brand filtering, OEM/OG part listings, shop advertisements, direct vendor chat, and an admin-managed banner & catalog dashboard.',
+      problem: 'Repair shops and buyers lacked a single searchable portal to compare OEM/OG spare parts and connect directly with vendors.',
+      arch: 'Mobile-responsive PHP & MySQL marketplace with indexed category/brand filtering, ad banner CMS, and direct vendor messaging.',
+      impact: 'Shipped live at purplesparex.in with fast mobile browsing, structured spare parts discovery, and streamlined catalog administration.',
+      access: 'Live Client Marketplace',
+      repo: 'https://github.com/VirendraMekhle',
+      features: [
+        'Category & brand spare parts filtering',
+        'OEM/OG part listings & direct vendor chat',
+        'Shop advertisements & promo banners',
+        'Admin-managed catalog dashboard'
+      ],
+      stack: ['PHP', 'MySQL', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Query Optimization']
+    },
+    {
+      num: '10',
+      group: 'mobile',
+      title: 'Navdurga Reminder System',
+      short: 'Navdurga App',
+      cat: 'Android & Web · Kotlin, FCM & PHP',
+      img: 'images/proj_mobile.jpg',
+      summary: 'Cross-platform reminder and notification system pairing an Android mobile client with a web dashboard for scheduling recurring tasks, tracking completions, and delivering timely FCM alerts.',
+      problem: 'Manual follow-ups for scheduled operational reminders led to missed deadlines and inconsistent team tracking.',
+      arch: 'Kotlin Android client using OkHttp and Firebase Cloud Messaging (FCM) synced via REST APIs with a PHP/MySQL web administration portal.',
+      impact: 'Centralized recurring reminder creation and reliable mobile push alert delivery across Android and web.',
+      access: 'Production Android & Web App',
+      repo: 'https://github.com/VirendraMekhle',
+      features: [
+        'Recurring task & event scheduling',
+        'Real-time Android push alerts via FCM',
+        'Web dashboard for reminder management',
+        'REST API synchronization across devices'
+      ],
+      stack: ['Kotlin', 'Android', 'FCM', 'OkHttp', 'PHP', 'MySQL', 'REST API']
+    },
+    {
+      num: '11',
       group: 'erp',
       title: 'Newspaper Distribution ERP',
       short: 'Newspaper ERP',
-      cat: 'Billing & Route Command',
+      cat: 'Billing & Route Command · PHP & MySQL',
       img: 'images/proj_newspaper.jpg',
-      summary: 'Specialized billing and distribution suite tailored for newspaper agencies—combining subscriber invoicing, multi-store inventory, revenue analytics, and a daily delivery command center.',
+      summary: 'Specialized billing and distribution suite tailored for newspaper agencies—combining recurring subscriber invoicing, multi-store inventory, revenue analytics, and a daily delivery command center.',
       problem: 'Daily print distribution agencies struggled to reconcile fluctuating subscriber bills, multi-store stock, and early-morning route sheets.',
-      arch: 'Multi-store PHP & MySQL ERP with automated recurring subscriber billing, party ledgers, and an owner reporting command center.',
+      arch: 'Multi-store PHP & MySQL ERP with optimized reporting queries, stored procedures, role-based access, and automated recurring subscriber billing.',
       impact: 'Automated monthly billing cycles and gave agency owners instant visibility into daily delivery schedules and revenue.',
       access: 'Private Commercial Deployment',
       repo: 'https://github.com/VirendraMekhle',
@@ -105,41 +227,19 @@
         'Automated subscriber billing & sales',
         'Accounts & party ledger tracking',
         'Multi-store stock visibility',
-        'Owner-level sales reporting',
-        'Daily delivery command center'
+        'Daily delivery command center & analytics'
       ],
-      stack: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap']
+      stack: ['PHP', 'MySQL', 'JavaScript (ES6+)', 'Bootstrap', 'RBAC', 'Query Optimization', 'Stored Procedures']
     },
     {
-      num: '06',
-      group: 'web',
-      title: 'Payment Way Digital Wallet',
-      short: 'Payment Way',
-      cat: 'Fintech Backend · Spring Boot',
-      img: 'images/proj_wallet.jpg',
-      summary: 'A secure peer-to-peer wallet engine featuring instant top-ups, fund transfers, balance checks, and complete audit histories—protected by stateless JWT authentication on Spring Boot and Hibernate JPA.',
-      problem: 'Peer-to-peer wallet transfers require strict transactional atomicity, audit traceability, and stateless API security.',
-      arch: 'Spring Boot REST microservices with Spring Security JWT filter chains, Hibernate JPA entities, and transactional MySQL ledgers.',
-      impact: 'Delivered end-to-end top-ups, peer transfers, real-time balance queries, and tamper-evident transaction audit logs.',
-      access: 'Java Fintech Architecture',
-      repo: 'https://github.com/VirendraMekhle',
-      features: [
-        'Wallet top-ups & peer transfers',
-        'Real-time balance inquiries',
-        'Complete transaction history log',
-        'Stateless JWT auth via Spring Security'
-      ],
-      stack: ['Spring Boot', 'Spring Security', 'Hibernate JPA', 'MySQL']
-    },
-    {
-      num: '07',
+      num: '12',
       group: 'web',
       title: 'TechNest Commerce Engine',
       short: 'TechNest Store',
-      cat: 'Java Web · E-Commerce',
+      cat: 'Core Java · JSP · Servlets · JDBC',
       img: 'images/proj_technest.jpg',
-      summary: 'End-to-end online retail platform built on core Java web technologies, uniting catalog discovery, cart/wishlist flows, encrypted authentication, inventory administration, and automated order emails.',
-      problem: 'Building a full retail lifecycle from scratch without heavy frameworks requires clean session security, catalog indexing, and email hooks.',
+      summary: 'End-to-end online retail platform built on Core Java web technologies, uniting catalog discovery, cart/wishlist flows, encrypted authentication, inventory administration, and automated order emails.',
+      problem: 'Building a full retail lifecycle from scratch without heavy frameworks requires clean MVC architecture, session security, and email automation.',
       arch: 'Core Java MVC architecture using JSP, Servlets, JDBC connection pooling, encrypted credential handling, and MySQL.',
       impact: 'Shipped full catalog search, cart/wishlist persistence, admin stock controls, and automated order confirmation emails.',
       access: 'Java Web Engineering Build',
@@ -148,70 +248,48 @@
         'Full catalog, cart & wishlist experience',
         'End-to-end checkout workflow',
         'Encrypted auth & session handling',
-        'Admin inventory dashboard',
-        'Automated order & shipping emails'
+        'Admin inventory dashboard & order emails'
       ],
-      stack: ['Java', 'JSP', 'Servlets', 'JDBC', 'MySQL']
-    },
-    {
-      num: '08',
-      group: 'mobile',
-      title: 'SBMChat Messaging Suite',
-      short: 'SBMChat',
-      cat: 'Flutter · WhatsApp Automation',
-      img: 'images/proj_sbmchat.jpg',
-      summary: 'A clean, distraction-free messaging client crafted in Flutter with a familiar chat UX and backend REST integration supporting automated WhatsApp outreach without manual effort.',
-      problem: 'Operations teams wasted hours manually sending repetitive customer updates and follow-ups over WhatsApp.',
-      arch: 'Cross-platform Flutter & Dart messaging client connected to a lean REST API automating outbound WhatsApp message dispatch.',
-      impact: 'Replaced manual outreach with a fast, familiar chat interface backed by reliable automated WhatsApp delivery.',
-      access: 'Production Flutter Client',
-      repo: 'https://github.com/VirendraMekhle',
-      features: [
-        'Streamlined WhatsApp-style interface',
-        'Fast conversation & chat screens',
-        'Automated WhatsApp message dispatch',
-        'Lean, reliable REST API backing'
-      ],
-      stack: ['Flutter', 'Dart', 'REST API', 'WhatsApp Automation']
+      stack: ['Core Java', 'JSP', 'Servlets', 'JDBC', 'MySQL', 'MVC', 'OOP']
     }
   ];
 
   const CAPABILITIES = [
     {
       num: '01',
-      name: 'ERP & GST Billing Suites',
-      desc: 'End-to-end accounting, quotations, invoices, party ledgers, inventory movement, and GST-compliant PDF voucher engines engineered to replace brittle spreadsheets.',
-      tags: ['PHP', 'MySQL', 'GST PDFs', 'Multi-User RBAC']
+      name: 'Enterprise ERP, POS & Billing',
+      desc: 'End-to-end accounting, quotations, GST-ready invoicing, barcode POS billing, party ledgers, multi-store inventory movement, and role-based analytics dashboards synced with mobile apps.',
+      tags: ['PHP', 'MySQL', 'GST Billing', 'Barcode POS', 'Multi-User RBAC']
     },
     {
       num: '02',
-      name: 'Java & Spring Boot Backends',
-      desc: 'High-integrity REST APIs, wallet engines, and transactional services powered by Spring Boot, Spring Security, stateless JWT authentication, and Hibernate JPA.',
-      tags: ['Java', 'Spring Boot', 'JWT Security', 'Hibernate JPA']
+      name: 'Offline-First Android & Flutter',
+      desc: 'Field-ready mobile apps built with Kotlin, Jetpack Compose, Flutter, Room DB/SQLite, OkHttp, and FCM that stay fast offline and synchronize reliably with backend APIs.',
+      tags: ['Kotlin', 'Jetpack Compose', 'Room DB / OkHttp', 'Flutter & FCM']
     },
     {
       num: '03',
-      name: 'Offline-First Android & Flutter',
-      desc: 'Field-ready Kotlin, Jetpack Compose, and Flutter mobile apps with resilient local persistence, automatic cloud sync, and WhatsApp automation workflows.',
-      tags: ['Kotlin', 'Jetpack Compose', 'Flutter', 'Offline Sync']
+      name: 'Java, Spring Boot & Trading APIs',
+      desc: 'Production REST APIs and real-time integrations powered by Core Java, Spring Boot, Spring Security (JWT/RBAC), Hibernate JPA, Node.js, Upstox API, and Zerodha Kite API.',
+      tags: ['Core Java', 'Spring Boot', 'Hibernate JPA', 'Upstox & Kite', 'JWT / REST']
     },
     {
       num: '04',
-      name: 'Custom E-Commerce Platforms',
-      desc: 'Agent-driven wholesale portals, direct-to-consumer storefronts, real-time stock control, checkout pipelines, and automated transactional email dispatch.',
-      tags: ['E-Commerce', 'AJAX', 'Java Web', 'Companion Apps']
+      name: 'AI & Workflow Automation',
+      desc: 'Practical AI agent workflows combining local Ollama models, Groq and Gemini APIs, Playwright browser automation, lead scoring, and Node.js (whatsapp-web.js) + SMTP outreach pipelines.',
+      tags: ['Ollama & Groq', 'Gemini API', 'Playwright', 'Node.js', 'whatsapp-web.js']
     },
     {
       num: '05',
-      name: 'Relational Database Architecture',
-      desc: 'Normalized MySQL schemas, indexed reporting queries, ledger reconciliation, and zero-drift financial data modeling designed for long-term scale.',
-      tags: ['MySQL', 'Schema Design', 'Query Tuning', 'Audit Logs']
+      name: 'E-Commerce & Client Platforms',
+      desc: 'Multi-role marketplaces, agent-driven wholesale portals, and responsive client websites featuring catalog search, cart/checkout, admin panels, and Android WebView companions.',
+      tags: ['PHP & MySQL', 'JavaScript (ES6+)', 'AJAX', 'Android WebView', 'Vercel']
     },
     {
       num: '06',
-      name: 'Production Client Websites',
-      desc: 'Fast, responsive corporate, education, and real estate web builds delivered cleanly for international and domestic brands—from design handoff to live deployment.',
-      tags: ['HTML5 & CSS3', 'JavaScript', 'Responsive UI', 'Vercel']
+      name: 'Database Architecture & Quality',
+      desc: 'Normalized MySQL schemas, stored procedures, indexed reporting queries, Git/GitHub workflows, Postman verification, and unit/integration testing built for long-term reliability.',
+      tags: ['MySQL', 'Schema Design', 'Query Optimization', 'Stored Procedures', 'Testing']
     }
   ];
 
@@ -230,14 +308,14 @@
       card.innerHTML = `
         <div class="deck-card-img">
           <img src="${p.img}" alt="${p.title}" loading="lazy">
-          <span class="deck-num">${p.num} / 08</span>
+          <span class="deck-num">${p.num} / ${String(PROJECTS.length).padStart(2, '0')}</span>
         </div>
         <div class="deck-card-body">
           <span class="deck-cat">${p.cat}</span>
           <h3 class="deck-title">${p.title}</h3>
           <p class="deck-desc">${p.summary}</p>
           <div class="deck-foot">
-            <span class="deck-stack">${p.stack.slice(0, 2).join(' · ')}</span>
+            <span class="deck-stack">${p.stack.slice(0, 3).join(' · ')}</span>
             <button type="button" class="deck-inspect" data-idx="${idx}">Inspect →</button>
           </div>
         </div>
@@ -295,7 +373,7 @@
     });
 
     const catEl = document.getElementById('ic-cat');
-    if (catEl) catEl.textContent = `${p.num} / 08 · ${p.cat}`;
+    if (catEl) catEl.textContent = `${p.num} / ${String(n).padStart(2, '0')} · ${p.cat}`;
     const titleEl = document.getElementById('ic-title');
     if (titleEl) titleEl.textContent = p.title;
     const descEl = document.getElementById('ic-desc');
@@ -758,13 +836,13 @@
     if (!gridEl) return;
 
     function renderFallback() {
-      if (reposEl && reposEl.textContent === '—') reposEl.textContent = '15+ Builds';
+      if (reposEl && reposEl.textContent === '—') reposEl.textContent = '25+ Builds';
       if (follEl && follEl.textContent === '—') follEl.textContent = '3+ Years';
       if (badgeEl) badgeEl.textContent = 'Verified Handle';
       gridEl.innerHTML = [
         { name: 'Student_Register_Crud', lang: 'Java', desc: 'Public Java & relational CRUD repository hosted on GitHub.', url: 'https://github.com/VirendraMekhle/Student_Register_Crud' },
         { name: 'Production ERP & GST Suites', lang: 'PHP · MySQL', desc: 'Private commercial billing, accounting, and cold-storage platforms running live.', url: 'https://github.com/VirendraMekhle' },
-        { name: 'Mobile & Fintech Backends', lang: 'Kotlin · Spring Boot', desc: 'Offline-first Android apps, Flutter clients, and JWT-secured wallet APIs.', url: 'https://github.com/VirendraMekhle' }
+        { name: 'Android, AI & Trading APIs', lang: 'Kotlin · Java · Node.js', desc: 'Offline-first Android apps, Upstox/Kite trading feeds, whatsapp-web.js, and AI CRM automation.', url: 'https://github.com/VirendraMekhle' }
       ].map(r => `
         <a class="gh-repo-card" href="${r.url}" target="_blank" rel="noopener noreferrer">
           <div class="gh-repo-top">
